@@ -1,0 +1,60 @@
+## Build results
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Tt]emp/
+*.exe
+*.dll
+*.pdb
+*.cache
+*.log
+
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+project.lock.json
+project.assets.json
+*.deps.json
+packages/
+.nuget/
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## OS / Editor
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+*.DS_Store
+*.swp
+*.bak
+*.tmp
+*.orig
+
+## Test results
+TestResult*/
+*.trx
+*.coverage
+*.coveragexml
+
+## Publish artifacts
+*.publishsettings
+*.pubxml
+*.pubxml.user
+PublishProfiles/
+wwwroot/
+
+## Others
+_ReSharper*/
+*.resharper
+*.DotSettings.user

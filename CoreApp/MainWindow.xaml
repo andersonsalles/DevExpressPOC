@@ -1,0 +1,6 @@
+<Window x:Class="CoreApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CoreApp Host" Height="450" Width="800">
+    <Grid x:Name="ContentHost"/>
+</Window>

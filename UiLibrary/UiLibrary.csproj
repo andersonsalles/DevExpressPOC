@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="DevExpress.Images" Version="25.1.4" />
+	  <PackageReference Include="DevExpress.Mvvm.CodeGenerators" Version="22.1.1" />
+	  <PackageReference Include="DevExpress.Wpf.Core" Version="25.1.4" />
+	  <PackageReference Include="devexpress.wpf.grid.core" Version="25.1.4" />
+	  <PackageReference Include="DevExpress.Wpf.ThemesLW" Version="25.1.4" />
+	  <PackageReference Include="DevExpress.Wpf.Themes.Office2019Colorful" Version="24.1.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CoreContracts\CoreContracts.csproj" />
+  </ItemGroup>
+
+  <Target Name="CopyUiRuntimeToHost" AfterTargets="Build">
+    <PropertyGroup>
+      <HostBin>$(SolutionDir)CoreApp\bin\$(Configuration)\net8.0-windows\</HostBin>
+    </PropertyGroup>
+    <ItemGroup>
+      <UiRuntime Include="$(OutputPath)**\*.*" />
+    </ItemGroup>
+    <Message Text="Copiando UiLibrary runtime para $(HostBin)" Importance="high" />
+    <MakeDir Directories="$(HostBin)" />
+    <Copy SourceFiles="@(UiRuntime)" DestinationFolder="$(HostBin)%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
